@@ -1,0 +1,34 @@
+lzc-sdk-version: "0.1"
+name: Ubooquity
+package: xyz.mxue.ubooquity
+version: 0.0.1
+description: Ubooquity 是一款免费、轻量且易于使用的家庭服务器，可用于存放您的漫画和电子书库。Ubooquity
+  支持多种文件格式，例如：ePUB、CBZ、CBR 和 PDF 文件。
+homepage: https://github.com/linuxserver/docker-ubooquity
+author: linuxserver
+application:
+  subdomain: ubooquity
+  background_task: false
+  multi_instance: true
+  gpu_accel: false
+  kvm_accel: false
+  usb_accel: false
+  routes:
+    - /=http://ubooquity.xyz.mxue.ubooquity.lzcapp:2202/
+    - /ubooquity/admin=http://ubooquity.xyz.mxue.ubooquity.lzcapp:2203/ubooquity/admin
+    - /ubooquity=http://ubooquity.xyz.mxue.ubooquity.lzcapp:2202/ubooquity
+services:
+  ubooquity:
+    image: registry.lazycat.cloud/mxuexxmy/linuxserver/ubooquity:68682bd254e4e9e8
+    environment:
+      - PUID=1000
+      - PGID=1000
+    binds:
+      - /lzcapp/var/config:/config
+      - /lzcapp/run/mnt/home/UbooquityBooks:/books
+      - /lzcapp/run/mnt/home/UbooquityComics:/comics
+      - /lzcapp/run/mnt/home/UbooquityFiles:/files
+unsupported_platforms:
+  - ios
+  - android
+  - tvos

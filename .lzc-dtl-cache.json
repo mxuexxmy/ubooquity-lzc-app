@@ -1,0 +1,51 @@
+{
+  "name": "Ubooquity",
+  "package": "xyz.mxue.ubooquity",
+  "description": "Ubooquity 是一款免费、轻量且易于使用的家庭服务器，可用于存放您的漫画和电子书库。Ubooquity 支持多种文件格式，例如：ePUB、CBZ、CBR 和 PDF 文件。",
+  "homepage": "https://github.com/linuxserver/docker-ubooquity",
+  "author": "linuxserver",
+  "app_features": [
+    "multi_instance"
+  ],
+  "subdomain": "ubooquity",
+  "version": "0.0.1",
+  "iconPath": "lzc-app-icon.png",
+  "composePath": "docker-compose.yml",
+  "unsupported_platforms": [
+    "ios",
+    "android",
+    "tvos"
+  ],
+  "lastRouteType": "from_compose",
+  "port_mappings": {
+    "ubooquity_2202_2202": {
+      "use": true,
+      "type": "http",
+      "path": "/ubooquity",
+      "targetPath": "/ubooquity"
+    },
+    "ubooquity_2203_2203": {
+      "use": false,
+      "type": "http",
+      "path": "/ubooquity/admin",
+      "targetPath": "/ubooquity/admin"
+    }
+  },
+  "image_lscr.io_linuxserver_ubooquity_latest": {
+    "originalImage": "lscr.io/linuxserver/ubooquity:latest",
+    "pushTarget": "lazycat",
+    "newImageName": "registry.lazycat.cloud/mxuexxmy/linuxserver/ubooquity:68682bd254e4e9e8",
+    "timestamp": "2025-04-10T14:51:51.939Z"
+  },
+  "ubooquity_volume_/config_action": "emptyDir",
+  "ubooquity_volume_/books_action": "emptyDir",
+  "ubooquity_volume_/books_location": "user_data",
+  "ubooquity_volume_/comics_action": "emptyDir",
+  "ubooquity_volume_/comics_location": "user_data",
+  "ubooquity_volume_/files_action": "emptyDir",
+  "ubooquity_volume_/files_location": "user_data",
+  "ubooquity_volume_/config_location": "app_data",
+  "ubooquity_volume_/books_subdir": "UbooquityBooks",
+  "ubooquity_volume_/comics_subdir": "UbooquityComics",
+  "ubooquity_volume_/files_subdir": "UbooquityFiles"
+}

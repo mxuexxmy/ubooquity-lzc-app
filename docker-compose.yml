@@ -1,0 +1,15 @@
+services:
+  ubooquity:
+    image: lscr.io/linuxserver/ubooquity:latest
+    container_name: ubooquity
+    environment:
+      - PUID=1000
+      - PGID=1000
+    volumes:
+      - /path/to/ubooquity/data:/config
+      - /path/to/books:/books
+      - /path/to/comics:/comics
+      - /path/to/raw/files:/files
+    ports:
+      - 2202:2202
+      - 2203:2203
